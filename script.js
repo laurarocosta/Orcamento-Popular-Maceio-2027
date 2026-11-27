@@ -687,3 +687,15 @@
     try { localStorage.setItem('opmcz-contraste', sim ? '1' : '0'); } catch (e) {}
   });
 })();
+
+/* ---------- Pesquisa de avaliação: botão flutuante (o X esconde só nesta visita) ---------- */
+(function () {
+  var caixa = document.getElementById('pesquisa-flutuante'), fechar = document.getElementById('pesquisa-fechar');
+  if (!caixa || !fechar) return;
+  try { if (sessionStorage.getItem('opmcz-pesquisa-oculta') === '1') caixa.hidden = true; } catch (e) {}
+  fechar.addEventListener('click', function () {
+    caixa.hidden = true;
+    try { sessionStorage.setItem('opmcz-pesquisa-oculta', '1'); } catch (e) {}
+  });
+})();
+
